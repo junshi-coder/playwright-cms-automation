@@ -9,7 +9,8 @@ setup('Đăng nhập hệ thống CMS và lưu Session', async ({ page }) => {
   
   // Thực hiện các bước đăng nhập như cũ
   await loginPage.goto();
-  await loginPage.login('junshi', 'vietpro8327528'); 
+  const password = process.env.CMS_PASSWORD || 'vietpro8327528';
+  await loginPage.login('junshi', password); 
   await page.waitForLoadState('networkidle');
 
   // THẦN CHÚ: Lưu lại toàn bộ Cookie + LocalStorage vào file JSON
