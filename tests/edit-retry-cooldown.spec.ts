@@ -12,6 +12,16 @@ test.describe('Chức năng Edit Retry Cooldown', () => {
         // BỎ HẲN ĐOẠN LOGIN! Đi thẳng tới trang cấu hình luôn vì bot đã có sẵn Cookie rồi
         await page.goto('https://dev.osglenfiddichglobel.club/cms/user/games/hilo.vault-run-v2/edit/master_config/retry_cooldown'); 
         await page.waitForLoadState('networkidle');
+        const isActive = await retryPage.isCurrentlyActive();
+        if (isActive) {
+            // Nếu đang Active -> Bấm tắt đi
+            await retryPage.toggleActiveSwitch();
+            await retryPage.clickSaveChanges();
+            await page.waitForLoadState('networkidle');
+            // F5 lại trang để đảm bảo các ô input đã biến mất biểu tượng ổ khóa
+            await page.reload();
+            await page.waitForLoadState('networkidle');
+        }
     });
 
     // ==========================================
