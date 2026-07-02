@@ -10,7 +10,7 @@ test.describe('Chức năng Edit Retry Cooldown', () => {
         retryPage = new RetryPage(page); 
 
         // BỎ HẲN ĐOẠN LOGIN! Đi thẳng tới trang cấu hình luôn vì bot đã có sẵn Cookie rồi
-        await page.goto('https://dev.osglenfiddichglobel.club/cms/user/games/hilo.vault-run-v2/edit/master_config/retry_cooldown'); 
+        await page.goto('/cms/user/games/hilo.vault-run-v2/edit/master_config/retry_cooldown');
         await page.waitForLoadState('networkidle');
         const isActive = await retryPage.isCurrentlyActive();
         if (isActive) {

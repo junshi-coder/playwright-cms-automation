@@ -19,7 +19,7 @@ export class LoginPage {
 
     async goto() {
         // Thay link này bằng đường dẫn tới môi trường Dev của công ty bạn
-        await this.page.goto('https://dev.osglenfiddichglobel.club/cms/user/login');
+        await this.page.goto('/cms/user/login');
     }
 
     async login(user: string, pass: string) {

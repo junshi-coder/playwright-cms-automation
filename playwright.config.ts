@@ -47,6 +47,7 @@ export default defineConfig({
       name: 'chromium',
       use: { 
         ...devices['Desktop Chrome'],
+        baseURL: process.env.BASE_URL || 'https://dev.osglenfiddichglobel.club',
         // Đút chiếc "Thẻ VIP" cookie vào trình duyệt Chromium
         storageState: authFile,
       },
@@ -59,6 +60,7 @@ export default defineConfig({
     //   name: 'firefox',
     //   use: { 
     //     ...devices['Desktop Firefox'],
+    //     baseURL: process.env.BASE_URL || 'https://dev.osglenfiddichglobel.club',
     //     storageState: authFile,
     //   },
     //   dependencies: ['setup'],
