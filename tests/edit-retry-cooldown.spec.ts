@@ -55,7 +55,7 @@ test.describe('Chức năng Edit Retry Cooldown', () => {
         // Cố tình điền chữ thay vì số
         await retryPage.retryTimeInput.pressSequentially('abc'); 
         
-        // KỲ VỌNG CHUẨN: Hệ thống chặn chữ cái, giá trị default là '1' (theo kịch bản của bạn)
+        // KỲ VỌNG CHUẨN: Hệ thống chặn chữ cái, giá trị default là '1' 
         await expect(retryPage.retryTimeInput).toHaveValue('1');
     });
 
@@ -67,7 +67,7 @@ test.describe('Chức năng Edit Retry Cooldown', () => {
         // 1. Kiểm tra trạng thái hiện tại bằng aria-checked
         const isActive = await retryPage.isCurrentlyActive();
         
-        // Nếu nó đang TẮT, mình phải cất công BẬT nó lên trước để lấy đà test
+        // Nếu nó đang TẮT, mình phải BẬT nó lên trước để lấy đà test
         if (!isActive) {
             await retryPage.toggleActiveSwitch();
             await retryPage.fillStartTime(retryPage.getFutureUTCTime(2));
