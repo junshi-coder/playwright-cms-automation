@@ -13,6 +13,6 @@ setup('Đăng nhập hệ thống CMS và lưu Session', async ({ page }) => {
   await loginPage.login('junshi', password); 
   await page.waitForLoadState('networkidle');
 
-  // THẦN CHÚ: Lưu lại toàn bộ Cookie + LocalStorage vào file JSON
+  // Note: Lưu lại toàn bộ Cookie + LocalStorage vào file JSON
   await page.context().storageState({ path: authFile });
 });
